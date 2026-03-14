@@ -1,3 +1,4 @@
+plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
@@ -40,7 +41,7 @@ android {
         compose = true
     }
 }
-
+dependencies {
     implementation(project(":core"))
     implementation(project(":data"))
     implementation(project(":domain"))
@@ -69,6 +70,7 @@ android {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
+    implementation(libs.firebase.analytics)
     implementation(libs.generativeai)
 
     testImplementation(libs.junit)

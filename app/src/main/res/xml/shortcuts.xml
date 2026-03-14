@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <capability android:name="actions.intent.START_EXERCISE">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.activitytracker"
+            android:targetClass="com.activitytracker.MainActivity">
+            <parameter
+                android:name="exercise.name"
+                android:key="category"/>
+            <data android:scheme="activitytracker" android:host="session" android:path="/start" />
+        </intent>
+    </capability>
+
+    <capability android:name="actions.intent.STOP_EXERCISE">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.activitytracker"
+            android:targetClass="com.activitytracker.MainActivity">
+            <data android:scheme="activitytracker" android:host="session" android:path="/stop" />
+        </intent>
+    </capability>
+
+    <capability android:name="actions.intent.GET_THING">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.activitytracker"
+            android:targetClass="com.activitytracker.MainActivity">
+            <data android:scheme="activitytracker" android:host="stats" android:path="/today" />
+        </intent>
+    </capability>
+</shortcuts>

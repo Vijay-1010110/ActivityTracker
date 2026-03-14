@@ -19,17 +19,29 @@ import com.activitytracker.features.tracker.ui.ManualEntryScreen
 import com.activitytracker.features.tracker.ui.ManualEntryViewModel
 import com.activitytracker.features.tracker.ui.TrackerScreen
 import com.activitytracker.features.tracker.ui.TrackerViewModel
+import com.activitytracker.assistant.AssistantCommandRouter
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+    @Inject lateinit var assistantRouter: AssistantCommandRouter
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        assistantRouter.handleIntent(intent)
         enableEdgeToEdge()
         setContent {
             ActivityTrackerTheme {
                 MainContent()
             }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        intent?.let {
+            assistantRouter.handleIntent(it)
         }
     }
 }

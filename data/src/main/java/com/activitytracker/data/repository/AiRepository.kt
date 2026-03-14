@@ -14,10 +14,10 @@ interface AiRepository {
 @Singleton
 class GeminiAiRepository @Inject constructor() : AiRepository {
     
-    // API Key should be provided via BuildConfig or safe mechanism
+    // API Key is provided via local.properties and BuildConfig
     private val generativeModel = GenerativeModel(
         modelName = "gemini-1.5-flash",
-        apiKey = "YOUR_GEMINI_API_KEY" // Placeholder
+        apiKey = BuildConfig.GEMINI_API_KEY
     )
 
     override suspend fun generateSummary(sessions: List<Session>): String {
