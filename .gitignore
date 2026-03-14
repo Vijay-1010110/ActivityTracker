@@ -1,0 +1,35 @@
+# Android Git Ignore
+.gradle/
+build/
+capture/
+local.properties
+.idea/gradle.xml
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/assetWizardSettings.xml
+.idea/navEditor.xml
+.idea/vcs.xml
+.idea/inspectionProfiles/
+.idea/caches/
+*.iml
+*.iws
+*.ipr
+.externalNativeBuild
+.cxx
+.DS_Store
+*.swp
+*.bak
+*.tmp
+*.class
+*.apk
+*.aar
+*.jks
+*.bin
+google-services.json
+
+# ActivityTracker Specific
+/tmp/
+/brain/
+keystore.bin
+activity_tracker.db*
